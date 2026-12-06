@@ -32,11 +32,42 @@ const PHOTOS = [
 ];
 
 const PLACES = [
-  { name: "Biserica Sf. Teodor Tiron – Brătești", coords: [46.76266, 22.19016], short: "Monument istoric: BH-II-m-B-01122", text: "Biserica de lemn din Brătești, comuna Răbăgani. Construită în secolul al XVIII-lea la Sitani și mutată la Brătești în anii 1976–1978." },
-  { name: "Beiuș", coords: [46.667, 22.353], short: "Orașul din apropiere", text: "Oraș din județul Bihor, situat pe Crișul Negru." },
-  { name: "Lazuri de Beiuș", coords: [46.593, 22.404], short: "Comună pe Crișul Negru", text: "Reședința comunei cu același nume, pe cursul superior al Crișului Negru, între Beiuș și Ștei." },
-  { name: "Peștera Meziad", coords: [46.7626, 22.4784], short: "Peșteră turistică", text: "Peșteră din Munții Apuseni, în satul Meziad, cu aproape 4,75 km de galerii; declarată rezervație naturală în 2000. Se vizitează doar cu ghid." },
-  { name: "Stâna de Vale", coords: [46.693, 22.667], short: "Stațiune montană", text: "Stațiune din Munții Apuseni; poziția marcajului este aproximativă." }
+  {
+    name: "Biserica de lemn „Sf. Teodor Tiron”",
+    coords: [46.76266, 22.19016],
+    locality: "Brătești, comuna Răbăgani, jud. Bihor",
+    short: "Locația actuală a bisericii de lemn",
+    role: "Monument istoric (BH-II-m-B-01122), mutat aici în perioada 1976–1978.",
+    main: true
+  },
+  {
+    name: "Sitani",
+    coords: [46.81318, 22.30229],
+    locality: "Satul Sitani, comuna Pomezeu, jud. Bihor",
+    short: "Locul de origine al bisericii",
+    role: "Aici a fost construită biserica în secolul al XVIII-lea, înainte de mutarea la Brătești."
+  },
+  {
+    name: "Beiuș",
+    coords: [46.667, 22.353],
+    locality: "Municipiul Beiuș, jud. Bihor",
+    short: "Reper urban în Țara Beiușului",
+    role: "Oraș de referință din apropiere, situat pe valea Crișului Negru."
+  },
+  {
+    name: "Oradea",
+    coords: [47.0722, 21.9211],
+    locality: "Municipiul Oradea, jud. Bihor",
+    short: "Reședința județului Bihor",
+    role: "Oraș legat de restaurarea din 2009, realizată după proiectul arhitectului orădean Cristian Pușcaș."
+  },
+  {
+    name: "Peștera Meziad",
+    coords: [46.7626, 22.4784],
+    locality: "Satul Meziad, comuna Remetea, jud. Bihor",
+    short: "Repere natural din apropiere",
+    role: "Peșteră din Munții Apuseni, reper natural cunoscut din zona Bihorului."
+  }
 ];
 
 const QUIZ = [
@@ -343,23 +374,77 @@ lightbox?.addEventListener("keydown", (e) => {
   if (!mapEl || !list) return;
   let map = null;
   let markers = [];
+
+  function formatCoords(coords) {
+    return `${coords[0].toFixed(5)}, ${coords[1].toFixed(5)}`;
+  }
+
   if (typeof L !== "undefined") {
-    map = L.map(mapEl, { scrollWheelZoom: false });
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
+    map = L.map(mapEl, { scrollWheelZoom: true });
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 18,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+
+    const mainIcon = L.divIcon({
+      className: "poi-marker poi-marker-main",
+      html: '<span aria-hidden="true"></span>',
+      iconSize: [18, 18],
+      iconAnchor: [9, 9],
+      popupAnchor: [0, -10]
+    });
+    const defaultIcon = L.divIcon({
+      className: "poi-marker",
+      html: '<span aria-hidden="true"></span>',
+      iconSize: [14, 14],
+      iconAnchor: [7, 7],
+      popupAnchor: [0, -8]
+    });
+
     markers = PLACES.map((p) => {
-      const m = L.marker(p.coords).addTo(map);
+      const m = L.marker(p.coords, {
+        icon: p.main ? mainIcon : defaultIcon,
+        riseOnHover: true,
+        title: p.name,
+        keyboard: true
+      }).addTo(map);
+
       const popup = document.createElement("div");
+      popup.className = "map-popup";
+
       const strong = document.createElement("strong");
-      const text = document.createElement("p");
       strong.textContent = p.name;
-      text.textContent = p.text;
-      popup.append(strong, text);
-      m.bindPopup(popup);
+      popup.appendChild(strong);
+
+      const meta = document.createElement("p");
+      meta.className = "map-popup-meta";
+      meta.textContent = p.locality;
+      popup.appendChild(meta);
+
+      const role = document.createElement("p");
+      role.textContent = p.role;
+      popup.appendChild(role);
+
+      const coords = document.createElement("p");
+      coords.className = "map-popup-coords";
+      coords.textContent = `Coordonate: ${formatCoords(p.coords)}`;
+      popup.appendChild(coords);
+
+      m.bindPopup(popup, { maxWidth: 280, autoPanPadding: [24, 24] });
+
+      if (p.main) {
+        m.bindTooltip("Biserica din Brătești", {
+          permanent: true,
+          direction: "top",
+          offset: [0, -12],
+          className: "main-tooltip"
+        });
+      }
       return m;
     });
-    map.setView(PLACES[0].coords, 11);
-    map.on("click", () => map.scrollWheelZoom.enable());
-    map.on("mouseout", () => map.scrollWheelZoom.disable());
+
+    map.setView(PLACES[0].coords, 10);
+
     const refresh = () => map.invalidateSize();
     window.addEventListener("load", refresh);
     window.addEventListener("resize", refresh);
@@ -368,20 +453,33 @@ lightbox?.addEventListener("keydown", (e) => {
     if (note) note.hidden = false;
     mapEl.hidden = true;
   }
+
   PLACES.forEach((p, i) => {
     const li = document.createElement("li");
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "poi-btn";
+    btn.className = "poi-btn" + (p.main ? " is-main" : "");
+    btn.setAttribute("aria-label", `Arată pe hartă: ${p.name}`);
+
     const b = document.createElement("strong");
     b.textContent = p.name;
+
     const s = document.createElement("span");
     s.textContent = p.short;
-    btn.append(b, s);
+
+    const loc = document.createElement("span");
+    loc.className = "poi-loc";
+    loc.textContent = p.locality;
+
+    btn.append(b, s, loc);
     btn.addEventListener("click", () => {
       $$(".poi-btn", list).forEach((x) => x.classList.remove("active"));
       btn.classList.add("active");
-      if (map) { map.invalidateSize(); map.flyTo(p.coords, 12, { duration: 0.8 }); markers[i].openPopup(); }
+      if (map) {
+        map.invalidateSize();
+        map.flyTo(p.coords, p.main ? 13 : 11, { duration: 0.8 });
+        markers[i].openPopup();
+      }
     });
     li.appendChild(btn);
     list.appendChild(li);

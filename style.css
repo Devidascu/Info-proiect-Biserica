@@ -316,7 +316,7 @@ figure.item:focus-visible { outline: 2px solid var(--accent); outline-offset: 4p
 /* Map */
 .map-layout { display: grid; grid-template-columns: 1.35fr .65fr; gap: 1.25rem; }
 .map-card, .poi-card { padding: 1rem; }
-.map { height: 460px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); position: relative; z-index: 0; }
+.map { height: 460px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); position: relative; z-index: 0; isolation: isolate; }
 .map-note { margin: .75rem 0 0; color: var(--muted); font-size: .92rem; }
 .poi-card h3 { margin: .25rem 0 1rem; font-size: 1.45rem; }
 .poi-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .65rem; }
@@ -325,11 +325,31 @@ figure.item:focus-visible { outline: 2px solid var(--accent); outline-offset: 4p
   background: var(--surface-2); color: var(--text); cursor: pointer;
 }
 .poi-btn:hover, .poi-btn.active { border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); background: var(--accent-soft); }
+.poi-btn.is-main { border-color: color-mix(in srgb, var(--accent) 28%, var(--line)); }
 .poi-btn strong { display: block; font-size: .96rem; margin-bottom: .15rem; }
-.poi-btn span { color: var(--muted); font-size: .88rem; }
+.poi-btn span { display: block; color: var(--muted); font-size: .88rem; }
+.poi-btn .poi-loc { margin-top: .2rem; font-size: .82rem; color: var(--muted); opacity: .9; }
+.poi-marker { background: transparent; border: 0; }
+.poi-marker span {
+  display: block; width: 14px; height: 14px; border-radius: 50%;
+  background: #7a4a2f; border: 2px solid #fff8ef; box-shadow: 0 0 0 2px rgba(122, 74, 47, 0.28), 0 6px 10px rgba(0,0,0,.2);
+}
+.poi-marker-main span {
+  width: 18px; height: 18px; background: var(--accent); border-color: #fff8ef;
+  box-shadow: 0 0 0 4px rgba(140, 59, 42, 0.18), 0 8px 14px rgba(0,0,0,.22);
+}
+html[data-theme="dark"] .poi-marker span { border-color: #2b211c; }
+.main-tooltip {
+  background: var(--surface); color: var(--text); border: 1px solid var(--line);
+  border-radius: 8px; box-shadow: var(--shadow); padding: .2rem .5rem; font-weight: 700;
+}
+.main-tooltip::before { border-top-color: var(--line); }
 .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
-.leaflet-popup-content strong { color: var(--text); }
+.leaflet-popup-content { margin: .85rem 1rem; line-height: 1.45; }
+.leaflet-popup-content strong { color: var(--text); display: block; margin-bottom: .2rem; }
 .leaflet-popup-content p { margin: .35rem 0 0; color: var(--muted); }
+.leaflet-popup-content .map-popup-meta { color: var(--accent); font-weight: 600; margin-top: .15rem; }
+.leaflet-popup-content .map-popup-coords { font-size: .82rem; color: var(--muted); }
 .leaflet-container a { color: var(--accent); }
 html[data-theme="dark"] .leaflet-tile-pane { filter: brightness(.82) contrast(1.05) saturate(.78); }
 
@@ -477,8 +497,8 @@ html[data-theme="dark"] .pages .page, html[data-theme="dark"] .pages .note, html
 @media (max-width: 768px) {
   body { font-size: 1.0125rem; }
   .hero { display: block; min-height: auto; padding: 0; background: var(--bg); scroll-margin-top: calc(var(--header-h) + 1rem); }
-  .hero-media { position: relative; inset: auto; height: min(56vw, 420px); min-height: 260px; }
-  .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
+  .hero-media { position: relative; inset: auto; height: min(68vw, 460px); min-height: 280px; }
+  .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 12%; }
   .hero-overlay { display: none; }
   .hero-content { position: relative; color: var(--text); padding: 1.4rem 1rem 2rem; width: min(1180px, calc(100% - 2rem)); margin-inline: auto; }
   .hero .eyebrow { color: var(--accent); }
@@ -533,8 +553,8 @@ html[data-theme="dark"] .pages .page, html[data-theme="dark"] .pages .note, html
   .gallery-note { display: none; }
   .section-head-row { flex-direction: column; align-items: stretch; }
   .hero { min-height: auto; padding: 0; }
-  .hero-media { position: relative; inset: auto; height: min(54vw, 360px); min-height: 240px; }
-  .hero-media img { object-position: center 15%; }
+  .hero-media { position: relative; inset: auto; height: min(72vw, 420px); min-height: 280px; }
+  .hero-media img { object-position: center 12%; }
   .hero-lead { font-size: 1.02rem; margin-bottom: 1.4rem; }
   .detail-photo img { min-height: 260px; }
   .book-wrap { margin-top: 2rem; }
