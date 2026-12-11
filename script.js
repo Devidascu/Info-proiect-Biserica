@@ -1,34 +1,34 @@
 "use strict";
 
 const PHOTOS = [
-  { src: "images/exterior-01.jpg", category: "exterior", title: "Fațada bisericii", note: "Vedere frontală a bisericii de lemn." },
-  { src: "images/exterior-02.jpg", category: "exterior", title: "Biserica în peisaj", note: "Lăcașul în cadrul satului Brătești." },
-  { src: "images/exterior-03.jpg", category: "exterior", title: "Turnul bisericii", note: "Turnul-clopotniță cu acoperiș înalt." },
-  { src: "images/exterior-05.jpg", category: "exterior", title: "Vedere laterală", note: "Bârnele și proporțiile construcției." },
-  { src: "images/exterior-06.jpg", category: "exterior", title: "Fântâna din curtea bisericii", note: "Detaliu din curtea lăcașului." },
-  { src: "images/interior-01.jpg", category: "interior", title: "Interior – vedere generală I", note: "Spațiul interior al bisericii." },
-  { src: "images/interior-02.jpg", category: "interior", title: "Interior – vedere generală II", note: "Perspectivă spre iconostas." },
-  { src: "images/interior-03.jpg", category: "interior", title: "Interior – vedere generală III", note: "Lemn, lumină și pictură." },
-  { src: "images/interior-04.jpg", category: "interior", title: "Strana de lectură", note: "Mobilier bisericesc tradițional." },
-  { src: "images/interior-05.jpg", category: "interior", title: "Altarul bisericii", note: "Zona altarului." },
-  { src: "images/interior-06.jpg", category: "interior", title: "Iconostasul", note: "Element central al interiorului." },
-  { src: "images/interior-09.jpg", category: "interior", title: "Pictura murală I", note: "Detaliu de pictură murală." },
-  { src: "images/interior-10.jpg", category: "interior", title: "Pictura cu sfinți ierarhi", note: "Reprezentări de sfinți." },
-  { src: "images/interior-11.jpg", category: "interior", title: "Pictura murală II", note: "Scene și detalii pictate." },
-  { src: "images/interior-12.jpg", category: "interior", title: "Pictura murală III", note: "Pictura interioară a bisericii." },
-  { src: "images/interior-13.jpg", category: "interior", title: "Bolta pictată I", note: "Pictură pe bolta bisericii." },
-  { src: "images/interior-14.jpg", category: "interior", title: "Bolta pictată II", note: "Detalii din zona bolții." },
-  { src: "images/interior-15.jpg", category: "interior", title: "Icoane și obiecte de cult", note: "Obiecte păstrate în interior." },
-  { src: "images/interior-18.jpg", category: "interior", title: "Detalii din interior", note: "Elemente de meșteșug și decor." },
-  { src: "images/detalii-01.jpg", category: "detalii", title: "Îmbinarea bârnelor", note: "Tehnică tradițională de îmbinare." },
-  { src: "images/detalii-03.jpg", category: "detalii", title: "Toaca bisericii", note: "Obiect tradițional folosit la slujbe." },
-  { src: "images/detalii-04.jpg", category: "detalii", title: "Intrarea în biserică", note: "Accesul în lăcaș." },
-  { src: "images/detalii-05.jpg", category: "detalii", title: "Poarta tradițională sculptată", note: "Detaliu de lemn sculptat." },
-  { src: "images/detalii-06.webp", category: "detalii", title: "Poarta tradițională din lemn", note: "Meșteșug local în lemn." },
-  { src: "images/capela-01.jpg", category: "capela", title: "Exteriorul capelei", note: "Capela mortuară de lângă biserică." },
-  { src: "images/capela-02.jpg", category: "capela", title: "Prapuri și icoane din capelă", note: "Prapuri tradiționale și icoane." },
-  { src: "images/capela-03.jpg", category: "capela", title: "Interiorul capelei – icoane și mobilier", note: "Detalii din interiorul capelei." },
-  { src: "images/capela-04.jpg", category: "capela", title: "Amenajarea interioară a capelei", note: "Mobilier și obiecte religioase." }
+  { src: "images/exterior-01.jpg", category: "exterior", title: "Fațada bisericii de lemn", note: "Vedere frontală a bisericii de lemn „Sfântul Teodor Tiron”." },
+  { src: "images/exterior-02.jpg", category: "exterior", title: "Biserica în cadrul satului", note: "Lăcașul de lemn văzut în contextul satului Brătești." },
+  { src: "images/exterior-03.jpg", category: "exterior", title: "Turnul-clopotniță", note: "Turnul-clopotniță cu acoperiș înalt, specific bisericilor de lemn." },
+  { src: "images/exterior-05.jpg", category: "exterior", title: "Vedere laterală a bisericii", note: "Bârnele de lemn și proporțiile construcției, văzute din lateral." },
+  { src: "images/exterior-06.jpg", category: "exterior", title: "Fântâna din curtea bisericii", note: "Detaliu din curtea lăcașului, cu fântâna tradițională." },
+  { src: "images/interior-01.jpg", category: "interior", title: "Interiorul bisericii, vedere generală", note: "Spațiul interior al bisericii, cu lemn și lumină naturală." },
+  { src: "images/interior-02.jpg", category: "interior", title: "Interior spre iconostas", note: "Perspectivă din interior spre iconostasul bisericii." },
+  { src: "images/interior-03.jpg", category: "interior", title: "Interiorul naosului", note: "Vedere din naos, cu elemente de lemn și pictură." },
+  { src: "images/interior-04.jpg", category: "interior", title: "Strană de lectură", note: "Mobilier bisericesc tradițional din interiorul lăcașului." },
+  { src: "images/interior-05.jpg", category: "interior", title: "Altarul bisericii", note: "Zona altarului, spațiul sfânt al bisericii." },
+  { src: "images/interior-06.jpg", category: "interior", title: "Iconostasul bisericii", note: "Iconostasul, element central care desparte naosul de altar." },
+  { src: "images/interior-09.jpg", category: "interior", title: "Detaliu de pictură murală", note: "Detaliu de pictură murală din interiorul bisericii." },
+  { src: "images/interior-10.jpg", category: "interior", title: "Pictură murală cu sfinți ierarhi", note: "Reprezentări de sfinți ierarhi în pictura interioară." },
+  { src: "images/interior-11.jpg", category: "interior", title: "Pictură murală cu scene religioase", note: "Scene și detalii pictate pe pereții interiori." },
+  { src: "images/interior-12.jpg", category: "interior", title: "Pictură murală interioară", note: "Pictura interioară a bisericii, detaliu decorativ." },
+  { src: "images/interior-13.jpg", category: "interior", title: "Bolta pictată a bisericii", note: "Pictură pe bolta bisericii, vedere de ansamblu." },
+  { src: "images/interior-14.jpg", category: "interior", title: "Detalii de pe boltă", note: "Detalii pictate din zona bolții." },
+  { src: "images/interior-15.jpg", category: "interior", title: "Icoane și obiecte de cult", note: "Icoane și obiecte de cult păstrate în interior." },
+  { src: "images/interior-18.jpg", category: "interior", title: "Detalii de meșteșug din interior", note: "Elemente de meșteșug în lemn și decor interior." },
+  { src: "images/detalii-01.jpg", category: "detalii", title: "Îmbinarea bârnelor de lemn", note: "Detaliu cu tehnica tradițională de îmbinare a bârnelor." },
+  { src: "images/detalii-03.jpg", category: "detalii", title: "Toaca bisericii", note: "Toacă de lemn, obiect tradițional folosit la slujbe." },
+  { src: "images/detalii-04.jpg", category: "detalii", title: "Intrarea în biserică", note: "Ușa și accesul în lăcașul de lemn." },
+  { src: "images/detalii-05.jpg", category: "detalii", title: "Poartă tradițională sculptată", note: "Poartă din lemn sculptat, cu motive tradiționale." },
+  { src: "images/detalii-06.webp", category: "detalii", title: "Poartă tradițională din lemn", note: "Poartă de lemn care reflectă meșteșugul local." },
+  { src: "images/capela-01.jpg", category: "capela", title: "Exteriorul capelei mortuare", note: "Capela mortuară de lângă biserică, vedere exterioară." },
+  { src: "images/capela-02.jpg", category: "capela", title: "Prapuri și icoane în capelă", note: "Prapuri tradiționale și icoane din interiorul capelei." },
+  { src: "images/capela-03.jpg", category: "capela", title: "Interiorul capelei mortuare", note: "Icoane și mobilier în interiorul capelei mortuare." },
+  { src: "images/capela-04.jpg", category: "capela", title: "Amenajarea interioară a capelei", note: "Mobilier și obiecte religioase din interiorul capelei." }
 ];
 
 const PLACES = [
@@ -65,7 +65,7 @@ const PLACES = [
     name: "Peștera Meziad",
     coords: [46.7626, 22.4784],
     locality: "Satul Meziad, comuna Remetea, jud. Bihor",
-    short: "Repere natural din apropiere",
+    short: "Reper natural din apropiere",
     role: "Peșteră din Munții Apuseni, reper natural cunoscut din zona Bihorului."
   }
 ];
@@ -81,7 +81,6 @@ const QUIZ = [
   { q: "Ce element decorativ din lemn se remarcă la biserica din Brătești?", options: ["Brâul median din lemn", "Cupola din piatră", "Vitraliile gotice", "Colonadele de marmură"], correct: 0, why: "Brâul median din lemn este un element distinctiv care evidențiază meșteșugul tradițional." }
 ];
 
-const FORMSPREE_ENDPOINT = "";
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => Array.from(root.querySelectorAll(s));
 
@@ -229,7 +228,7 @@ function makePhoto(p, idx) {
   fig.style.setProperty("--tilt", `${((idx % 5) - 2) * 0.6}deg`);
   fig.setAttribute("role", "button"); fig.setAttribute("aria-label", "Mărește fotografia: " + p.title);
   const frame = document.createElement("div"); frame.className = "frame";
-  const img = document.createElement("img"); img.alt = p.title; img.loading = "lazy"; setImg(img, p); frame.append(img);
+  const img = document.createElement("img"); img.alt = p.title; img.loading = "lazy"; img.decoding = "async"; img.width = 900; img.height = 675; setImg(img, p); frame.append(img);
   const cap = document.createElement("figcaption");
   const meta = document.createElement("div"); meta.className = "item-meta";
   const tag = document.createElement("span"); tag.className = "item-tag"; tag.textContent = CAT_LABELS[p.category] || p.category;
@@ -255,7 +254,6 @@ function makeNote(n) {
 
 const photoItems = PHOTOS.map(makePhoto);
 const noteItems = GALLERY_NOTES.map(makeNote);
-const photoBySrc = new Map(photoItems.map((it) => [it.id, it]));
 const noteById = new Map(noteItems.map((it) => [it.id, it]));
 
 function buildOrder(category) {
@@ -371,9 +369,12 @@ lightbox?.addEventListener("keydown", (e) => {
   const mapEl = $("#map");
   const list = $("#poiList");
   const note = $("#mapNote");
+  const resetBtn = $("#mapReset");
   if (!mapEl || !list) return;
   let map = null;
   let markers = [];
+  const initialCenter = PLACES[0].coords;
+  const initialZoom = 10;
 
   function formatCoords(coords) {
     return `${coords[0].toFixed(5)}, ${coords[1].toFixed(5)}`;
@@ -443,7 +444,7 @@ lightbox?.addEventListener("keydown", (e) => {
       return m;
     });
 
-    map.setView(PLACES[0].coords, 10);
+    map.setView(initialCenter, initialZoom);
 
     const refresh = () => map.invalidateSize();
     window.addEventListener("load", refresh);
@@ -452,6 +453,7 @@ lightbox?.addEventListener("keydown", (e) => {
   } else {
     if (note) note.hidden = false;
     mapEl.hidden = true;
+    if (resetBtn) resetBtn.disabled = true;
   }
 
   PLACES.forEach((p, i) => {
@@ -483,6 +485,14 @@ lightbox?.addEventListener("keydown", (e) => {
     });
     li.appendChild(btn);
     list.appendChild(li);
+  });
+
+  resetBtn?.addEventListener("click", () => {
+    $$(".poi-btn", list).forEach((x) => x.classList.remove("active"));
+    if (map) {
+      map.closePopup();
+      map.flyTo(initialCenter, initialZoom, { duration: 0.8 });
+    }
   });
 })();
 
@@ -559,12 +569,23 @@ renderQuestion(false);
 const form = $("#contactForm");
 const formStatus = $("#formStatus");
 const formBtn = $("#submitBtn");
-function endpoint() { return (form?.dataset.formspree || FORMSPREE_ENDPOINT || "").trim(); }
+const FORMSPREE_ENDPOINT = "";
+const CONTACT_EMAIL = "";
+
 function isFormspree(u) { return /^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+\/?$/.test(u); }
-function setStatus(msg, type = "") {
+function setStatus(msg, type = "", link) {
   if (!formStatus) return;
   formStatus.hidden = !msg;
-  formStatus.textContent = msg;
+  formStatus.replaceChildren();
+  if (msg) formStatus.append(document.createTextNode(msg));
+  if (link && link.href && link.label) {
+    if (msg) formStatus.append(document.createTextNode(" "));
+    const a = document.createElement("a");
+    a.href = link.href;
+    a.textContent = link.label;
+    if (link.href.startsWith("mailto:")) a.className = "status-link";
+    formStatus.append(a);
+  }
   formStatus.className = "form-status" + (type ? " " + type : "");
 }
 function setFieldError(id, msg) {
@@ -588,21 +609,39 @@ function validate(showFocus = true) {
   if (showFocus && !ok.every(Boolean)) { const first = checks.find(([, msg]) => msg); if (first) $("#" + first[0])?.focus(); }
   return { ok: ok.every(Boolean), name, email, message };
 }
+
+function buildMailto({ name, email, message }) {
+  const subject = "Mesaj de pe site-ul Biserica de lemn din Brătești";
+  const body = `Nume: ${name}\nEmail: ${email}\n\n${message}`;
+  return `mailto:${encodeURIComponent(CONTACT_EMAIL || "")}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 form?.addEventListener("submit", async (e) => {
   e.preventDefault();
   setStatus("");
   const { ok, name, email, message } = validate(true);
   if (!ok) return;
-  const url = endpoint();
-  if (!url || url.includes("YOUR_FORM_ID")) {
-    setStatus("Mesajul nu a putut fi trimis momentan. Încearcă din nou mai târziu.", "info");
+  const url = FORMSPREE_ENDPOINT.trim();
+
+  if (!url) {
+    const mailto = buildMailto({ name, email, message });
+    setStatus("Trimiterea automată nu este configurată momentan. Poți trimite mesajul prin aplicația ta de email:", "info", { href: mailto, label: "deschide emailul pregătit" });
     return;
   }
-  if (!isFormspree(url)) { setStatus("Mesajul nu a putut fi trimis. Încearcă din nou mai târziu.", "error"); return; }
+
+  if (!isFormspree(url)) {
+    setStatus("Configurarea formularului este invalidă. Verifică endpoint-ul Formspree.", "error");
+    return;
+  }
+
   if (formBtn) { formBtn.disabled = true; formBtn.textContent = "Se trimite..."; }
   setStatus("Se trimite mesajul...", "info");
   try {
-    const res = await fetch(url, { method: "POST", headers: { Accept: "application/json", "Content-Type": "application/json" }, body: JSON.stringify({ name, email, message, _subject: "Mesaj nou de pe site-ul Biserica de lemn din Brătești", _replyto: email }) });
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { Accept: "application/json", "Content-Type": "application/json" },
+      body: JSON.stringify({ name, email, message, _subject: "Mesaj nou de pe site-ul Biserica de lemn din Brătești", _replyto: email })
+    });
     if (!res.ok) {
       let errMsg = "Mesajul nu a putut fi trimis. Verifică endpoint-ul sau conexiunea.";
       try { const data = await res.json(); if (data?.errors?.[0]?.message) errMsg = data.errors[0].message; } catch {}
@@ -610,9 +649,10 @@ form?.addEventListener("submit", async (e) => {
     }
     form.reset();
     ["name", "email", "message"].forEach((id) => setFieldError(id, ""));
-    setStatus("Mesajul a fost trimis cu succes. Mulțumesc!", "success");
+    setStatus("Mesajul a fost trimis cu succes. Mulțumim!", "success");
   } catch (err) {
-    setStatus(err?.message || "Mesajul nu a putut fi trimis. Încearcă din nou.", "error");
+    const mailto = buildMailto({ name, email, message });
+    setStatus((err?.message || "Mesajul nu a putut fi trimis.") + " Poți folosi varianta prin email:", "error", { href: mailto, label: "deschide emailul pregătit" });
   } finally {
     if (formBtn) { formBtn.disabled = false; formBtn.textContent = "Trimite mesajul"; }
   }
